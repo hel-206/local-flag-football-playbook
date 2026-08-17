@@ -1,0 +1,50 @@
+{
+  "name": "local-flag-football-playbook-simulation-app",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "import:sqlite-to-postgres": "node dist-server/importSqliteToPostgres.js",
+    "start": "node dist-server/index.js",
+    "test": "vitest run && vitest run --config vitest.server.config.ts",
+    "test:client": "vitest run",
+    "test:server": "vitest run --config vitest.server.config.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@types/pg": "^8.20.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.10.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "nodemailer": "^9.0.5",
+    "pg": "^8.22.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.17",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.0.0",
+    "supertest": "^7.2.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

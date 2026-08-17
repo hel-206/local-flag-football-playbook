@@ -1,0 +1,16 @@
+# Optional SMTP password recovery. Keep smtp_password outside this repository.
+services:
+  playbook:
+    environment:
+      SMTP_HOST: ${SMTP_HOST:?Set SMTP_HOST when using this override}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:?Set SMTP_USER when using this override}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM when using this override}
+      SMTP_PASSWORD_FILE: /run/secrets/smtp_password
+    secrets:
+      - smtp_password
+
+secrets:
+  smtp_password:
+    file: ${SMTP_PASSWORD_FILE:?Set SMTP_PASSWORD_FILE to a local password file}

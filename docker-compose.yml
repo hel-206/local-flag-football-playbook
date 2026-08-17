@@ -1,0 +1,41 @@
+name: local-flag-football-playbook
+
+services:
+  playbook:
+    build:
+      context: .
+      args:
+        VITE_SOURCE_URL: ${PLAYBOOK_SOURCE_URL:-}
+    ports:
+      - "127.0.0.1:${PLAYBOOK_PORT:-4180}:80"
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${PLAYBOOK_POSTGRES_DB:-playbook}
+      PGUSER: ${PLAYBOOK_POSTGRES_USER:-playbook}
+      PGPASSWORD: ${PLAYBOOK_POSTGRES_PASSWORD:?Set PLAYBOOK_POSTGRES_PASSWORD in .env before starting}
+      PLAYBOOK_ADMIN_EMAIL: ${PLAYBOOK_ADMIN_EMAIL:?Set PLAYBOOK_ADMIN_EMAIL in .env before starting}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:${PLAYBOOK_PORT:-4180}}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PLAYBOOK_POSTGRES_DB:-playbook}
+      POSTGRES_USER: ${PLAYBOOK_POSTGRES_USER:-playbook}
+      POSTGRES_PASSWORD: ${PLAYBOOK_POSTGRES_PASSWORD:?Set PLAYBOOK_POSTGRES_PASSWORD in .env before starting}
+    volumes:
+      - playbook_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  playbook_postgres_data:
